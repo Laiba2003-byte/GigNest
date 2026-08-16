@@ -1,0 +1,3 @@
+@model WorkHive.Models.Application
+@{ Layout="_Layout2"; ViewData["Title"]="Edit proposal"; }
+<div class="container py-4"><div class="mx-auto" style="max-width:760px"><h1 class="h2">Edit proposal</h1><p class="text-muted">You can edit while the proposal is still submitted.</p><form asp-action="UpdateApplication" method="post" class="card shadow-sm p-4"><input asp-for="app_id" type="hidden"/><div class="mb-3"><label asp-for="proposal" class="form-label">Proposal</label><textarea asp-for="proposal" class="form-control" rows="8" required maxlength="5000"></textarea></div><button class="btn btn-success">Save proposal</button></form></div></div>

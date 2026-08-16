@@ -1,0 +1,9 @@
+@model List<WorkHive.Models.Notification>
+@{ Layout = User.IsInRole("client") ? "_LayoutClient" : "_Layout2"; ViewData["Title"]="Notifications"; }
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4"><div><h1 class="h2">Notifications</h1><p class="text-muted mb-0">Marketplace updates that matter to you.</p></div><form asp-action="MarkAllRead" method="post"><button class="btn btn-outline-success">Mark all read</button></form></div>
+  <div class="list-group shadow-sm">
+  @if(Model.Count==0){<div class="list-group-item p-4 text-center text-muted">You’re all caught up.</div>}
+  @foreach(var item in Model){<a href="@(item.Link ?? "#")" class="list-group-item list-group-item-action p-3 @(!item.IsRead ? "border-start border-success border-4" : "")"><div class="d-flex justify-content-between gap-3"><span>@item.Message</span><small class="text-muted text-nowrap">@item.CreatedAt.ToLocalTime().ToString("MMM d, h:mm tt")</small></div></a>}
+  </div>
+</div>

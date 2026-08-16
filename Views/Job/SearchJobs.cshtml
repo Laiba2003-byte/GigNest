@@ -1,0 +1,148 @@
+﻿@model IEnumerable<WorkHive.Models.Job>
+@{
+    Layout = "_navbar";
+}
+<div class="page-container py-3 m-4 ">
+
+    <h2 class="text-success m-3 ">Browse Jobs</h2>
+    <hr class="section-divider" />
+    <form asp-action="SearchJobs" method="get" class="d-flex justify-content-center">
+        <div class="row w-100 justify-content-center">
+            <!-- Budget Input -->
+            <div class="form-group col-md-4">
+                <label for="budget">Budget (Max)</label>
+                <input type="number" name="budget" id="budget" class="form-control" placeholder="Enter budget">
+            </div>
+
+            <!-- Skills Dropdown with Checkboxes -->
+            <div class="form-group col-md-4">
+                <label for="skills">Skills required</label>
+                <div class="dropdown">
+                    <button class="btn btn-secondary dropdown-toggle w-100" type="button" id="skillsDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        Choose Skills
+                    </button>
+                    <ul class="dropdown-menu w-100 p-3 " aria-labelledby="skillsDropdown">
+                        <li><input type="checkbox" name="skills" value="Web Development"> Web Development</li>
+                        <li><input type="checkbox" name="skills" value="Programming & Tech"> Programming & Tech</li>
+                        <li><input type="checkbox" name="skills" value="App Development"> App Development</li>
+                        <li><input type="checkbox" name="skills" value="Cyber Security"> Cyber Security</li>
+                        <li><input type="checkbox" name="skills" value="Graphic Design"> Graphic Design</li>
+                        <li><input type="checkbox" name="skills" value="Content Writing"> Content Writing</li>
+                        <li><input type="checkbox" name="skills" value="SEO"> SEO</li>
+                        <li><input type="checkbox" name="skills" value="Digital Marketing"> Digital Marketing</li>
+                        <li><input type="checkbox" name="skills" value="Social Media Management"> Social Media Management</li>
+                        <li><input type="checkbox" name="skills" value="Writing & Translation"> Writing & Translation</li>
+                        <li><input type="checkbox" name="skills" value="Photography & Videography"> Photography & Videography</li>
+                        <li><input type="checkbox" name="skills" value="Video Editing"> Video Editing</li>
+                        <li><input type="checkbox" name="skills" value="Animation"> Animation</li>
+                        <li><input type="checkbox" name="skills" value="AI Services"> AI Services</li>
+                        <li><input type="checkbox" name="skills" value="Data Analysis"> Data Analysis</li>
+                        <li><input type="checkbox" name="skills" value="Financial Support"> Financial Support</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-group col-md-4 align-self-end">
+                <button type="submit" class="btn btn-success w-100">Apply Filter(s)</button>
+            </div>
+        </div>
+    </form>
+    <hr class="section-divider" />
+
+
+
+    <!-- Jobs List Section -->
+    <section class="jobs-list-section">
+      
+        @await Html.PartialAsync("_JobsList", Model)
+    </section>
+
+</div>
+<!-- Bootstrap JS and dependencies (Ensure these are included) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<style>
+   
+
+    .page-container {
+        background-color: #f8f9fa;
+        max-width: 1200px;
+        margin: auto;
+        font-family: Arial, sans-serif;
+    }
+
+    .page-title {
+        color: #006644;
+        font-size: 3rem;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .section-title {
+        
+        margin-bottom: 40px;
+    }
+
+    .section-divider {
+        border: none;
+        height: 1px;
+        background-color: #e0e0e0;
+        margin: 20px 0;
+    }
+    .text-muted {
+        font-size: 1rem;
+    }
+
+    .card {
+        background-color: #f9f9f9;
+        border: none;
+       
+    }
+
+    .form-control,
+    .form-select,
+    .btn {
+        border-radius: 5px;
+    }
+
+    .btn-success {
+       /*  background-color: #2d6a4f; */
+        border: none;
+        transition: background-color 0.3s ease;
+      /*   font-weight: 600; */
+    }
+
+    .btn-success:hover {
+        background-color: #1b4332;
+    }
+
+    /* Jobs Section */
+    .jobs-list-section {
+        background-color: #f8f9fa;
+        padding: 10px;
+       /*  border-radius: 10px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); */
+    }
+
+    .jobs-list-section h3 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .form-control-lg,
+    .form-select-lg {
+        font-size: 1.1rem;
+        padding: 10px;
+    }
+
+    /* Spacing and Alignment */
+    .g-3 {
+        gap: 1.5rem;
+    }
+
+ 
+
+</style>

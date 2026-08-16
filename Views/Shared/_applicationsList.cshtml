@@ -1,0 +1,43 @@
+﻿@model List<WorkHive.Models.ViewModels.ApplicationDetails>
+
+@if (Model != null && Model.Count > 0)
+{
+    <table class="table table-striped table-responsive">
+        <thead class="thead-light">
+            <tr>
+                <th>App ID</th>
+                <th>Job Title</th>
+                <th>Proposal</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var app in Model)
+            {
+                <tr>
+                    <td>@app.application.app_id</td>
+                    <td>@app.Job.title</td>
+                    <td>@app.application.proposal</td>
+                    <td>@app.application.status</td>
+                   
+                    <td>
+                      @*   <div class="btn-group" role="group">
+                            <a href="@Url.Action("Update", "Application", new { id = app.application.app_id})" class="btn btn-sm btn-warning">Update</a>
+                        </div>  *@
+                        <div class="btn-group" role="group">
+                            <form asp-controller="Application" asp-action="Delete" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@app.application.app_id" />
+                                <button type="submit" class="btn btn-sm btn-danger">Withdraw</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p class="text-muted">You have not applied for any jobs yet.</p>
+}

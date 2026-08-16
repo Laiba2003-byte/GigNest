@@ -1,0 +1,42 @@
+﻿@model List<WorkHive.Models.ViewModels.ApplicationDetails>
+@{
+    Layout = "_Layout2";
+}
+<div class="container mt-4">
+    <!-- Dashboard Header -->
+    <div class="text-center mb-4">
+        <h1 class="display-4">Your Applications</h1>
+       @*  <p class="lead text-danger text-sm-center">@ViewBag.message</p> *@
+    </div>
+
+    <!-- Job Tracker Section -->
+    <section class="mb-5">
+       @*  <h2 class="h4 mb-3">Application Tracker</h2> *@
+        <table class="table table-striped table-bordered">
+            <thead class="bg-success" style="color:white">
+                <tr>
+                    <th>App Id</th>
+                    <th>Job Title</th>
+                    <th>Proposal</th>
+                    <th>Status</th>
+                    <th>Applied At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var app in Model)
+                {
+                    <tr>
+                        <td>@app.application.app_id</td>
+
+                        <td>@app.Job.title</td>
+                        <td>@app.application.proposal</td>
+                        <td>@app.application.status</td>
+                        <td>@app.application.appliedAt.ToString("MMMM dd, yyyy - h:mm tt")</td>
+                        <td>@if(app.application.status=="Submitted"){<a asp-action="UpdateApplication" asp-route-id="@app.application.app_id" class="btn btn-sm btn-outline-success">Edit</a><form asp-action="Delete" method="post" class="d-inline"><input type="hidden" name="id" value="@app.application.app_id"/><button class="btn btn-sm btn-outline-danger">Withdraw</button></form>}</td>
+                    </tr>
+                }
+              
+            </tbody>
+        </table>
+    </section>
